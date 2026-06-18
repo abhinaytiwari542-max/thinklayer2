@@ -1,42 +1,29 @@
 /* ============================================================
-   THINK LAYER — Case Study Detail Page Styles
-   A premium dark hero / light transition layout matching cofounder.co
+   THINK LAYER — Case Study Detail Page Styles (Warm Editorial Layout)
    ============================================================ */
 
 /* ----------------------------------------------------------
-   1. Case Hero (Premium Dark Header)
+   1. Case Hero (Premium Warm Editorial Header)
    ---------------------------------------------------------- */
 .case-hero {
   padding: 160px 0 72px;
-  border-bottom: 1px solid var(--border-dark);
-  background: var(--color-dark);
-  color: var(--text-on-dark);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--color-light);
+  color: var(--text-primary);
   position: relative;
   overflow: hidden;
-}
-
-/* Subtle background gradient shift for the case hero */
-.case-hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 80% 20%, rgba(242, 183, 5, 0.06) 0%, transparent 50%),
-              radial-gradient(circle at 20% 80%, rgba(138, 43, 226, 0.04) 0%, transparent 50%);
-  pointer-events: none;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-on-dark-secondary);
+  color: var(--text-secondary);
   font-weight: 500;
   font-size: 0.9rem;
   margin-bottom: 40px;
-  transition: color 0.25s ease;
+  transition: all 0.3s var(--ease-out-expo);
+  border-bottom: 1px solid transparent;
 }
 
 .back-link svg {
@@ -44,7 +31,8 @@
 }
 
 .back-link:hover {
-  color: var(--color-accent);
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
 }
 
 .back-link:hover svg {
@@ -62,47 +50,46 @@
   width: 56px;
   height: 56px;
   min-width: 56px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--color-cream);
+  border: 1px solid var(--border-light);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 1.4rem;
-  color: var(--color-accent);
+  color: var(--text-primary);
 }
 
 .case-title {
   font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 400;
+  font-weight: 400; /* Regular serif weight Lora */
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
   line-height: 1.12;
   margin-bottom: 12px;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .case-subtitle {
-  font-size: 1.08rem;
-  color: var(--text-on-dark-secondary);
+  font-size: 1.1rem;
+  color: var(--text-secondary);
   line-height: 1.6;
   max-width: 680px;
 }
 
 /* ----------------------------------------------------------
-   2. Case Meta Strip (Glassmorphic Card)
+   2. Case Meta Strip (Warm paper card)
    ---------------------------------------------------------- */
 .case-meta {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   padding: 28px 32px;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--color-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
   margin-top: 48px;
 }
 
@@ -113,32 +100,30 @@
 }
 
 .meta-label {
-  font-size: 0.72rem;
-  color: var(--text-on-dark-secondary);
-  opacity: 0.65;
+  font-size: 11px;
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
 }
 
 .meta-value {
-  font-size: 0.92rem;
-  color: #ffffff;
+  font-size: 14px;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .meta-value a {
   color: var(--color-accent);
-  transition: color 0.2s ease;
+  border-bottom: 1.5px solid transparent;
 }
 
 .meta-value a:hover {
-  color: var(--color-accent-hover);
-  text-decoration: underline;
+  border-bottom-color: var(--color-accent);
 }
 
 /* ----------------------------------------------------------
-   3. Case Content (Light Theme Transition)
+   3. Case Content
    ---------------------------------------------------------- */
 .case-content {
   max-width: 720px;
@@ -151,18 +136,18 @@
 }
 
 .case-section h3 {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
   margin-bottom: 16px;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 .case-section p {
-  font-size: 1rem;
+  font-size: 16px;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.75;
   margin-bottom: 18px;
 }
 
@@ -178,20 +163,20 @@
 .case-section ul li {
   display: flex;
   gap: 12px;
-  font-size: 0.98rem;
+  font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .case-section ul li::before {
   content: '◇';
-  color: var(--color-accent-dark-text);
+  color: var(--color-accent);
   font-weight: 600;
   flex-shrink: 0;
   margin-top: 1px;
 }
 
-/* Timeline */
+/* Timeline grid cards */
 .timeline-blocks {
   display: flex;
   flex-direction: column;
@@ -204,7 +189,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: var(--color-cream);
+  background-color: var(--color-cream);
   border: 1px solid var(--border-light);
   border-radius: 8px;
 }
@@ -212,36 +197,39 @@
 .timeline-phase {
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 15px;
 }
 
 .timeline-date {
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
-/* Insight Box */
+/* Insight Box (Light warm border highlight in accent) */
 .case-insight {
   padding: 32px;
-  background: var(--color-cream);
-  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-cream);
+  border-left: 3px solid var(--color-accent); /* Terracotta left border */
   border-radius: 0 12px 12px 0;
   margin-top: 48px;
   box-shadow: var(--shadow-card);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
 }
 
 .case-insight h4 {
-  font-size: 0.78rem;
-  color: var(--color-accent-dark-text);
+  font-size: 11px;
+  color: var(--text-secondary);
   margin-bottom: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .case-insight p {
-  font-size: 1.05rem;
+  font-size: 17px;
   color: var(--text-primary);
   font-weight: 500;
   line-height: 1.6;
@@ -249,71 +237,61 @@
 }
 
 /* ----------------------------------------------------------
-   4. Final CTA Section (Dark Theme Card)
+   4. Final CTA Section (Light Card)
    ---------------------------------------------------------- */
 .cta-final-section {
   padding: 80px 0;
-  background: var(--color-cream);
+  background-color: var(--color-light);
+  border-top: 1px solid var(--border-light);
 }
 
 .cta-final-card {
   text-align: center;
   padding: 64px 32px;
-  background: var(--color-dark);
-  border-radius: 16px;
-  color: var(--text-on-dark);
+  background-color: var(--color-cream);
+  border-radius: 12px;
+  color: var(--text-primary);
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--border-dark);
-}
-
-/* Subtle gradient for the CTA card */
-.cta-final-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 50% 50%, rgba(242, 183, 5, 0.04) 0%, transparent 60%);
-  pointer-events: none;
+  border: 1px solid var(--border-light);
 }
 
 .cta-final-card h2 {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: 2.2rem;
+  font-size: 32px;
   margin-bottom: 12px;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 .cta-final-card p {
-  color: var(--text-on-dark-secondary);
+  color: var(--text-secondary);
   margin-bottom: 28px;
   max-width: 480px;
   margin-left: auto;
   margin-right: auto;
-  font-size: 1.05rem;
+  font-size: 16px;
 }
 
 .cta-final-card .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.882rem;
-  font-weight: 460;
-  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
   height: 44px;
   padding: 0 24px;
   border-radius: 8px;
-  background: var(--color-accent);
-  transition: background 0.2s ease, transform 0.15s ease;
+  background-color: var(--color-dark);
+  transition: all 0.3s var(--ease-out-expo);
   white-space: nowrap;
+  border: none;
 }
 
 .cta-final-card .btn-primary:hover {
-  background: var(--color-accent-hover);
+  background-color: var(--color-accent);
   transform: translateY(-1px);
 }
 
@@ -342,7 +320,7 @@
     padding: 48px 20px;
   }
   .cta-final-card h2 {
-    font-size: 1.8rem;
+    font-size: 24px;
   }
 }
 
@@ -351,6 +329,6 @@
     grid-template-columns: 1fr;
   }
   .case-title {
-    font-size: 1.8rem;
+    font-size: 28px;
   }
 }
